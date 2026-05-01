@@ -1,0 +1,39 @@
+# Setup Guide
+
+Loyihani lokal muhitda tekshirish va ishga tushirish uchun qo'llanma.
+
+## 1. Talablar:
+Loyiha komputeringizda ishlashi uchun shular o'rnatilgan bo'lishi kerak:
+- **Python 3.9+**
+- (Ixtiyoriy) Postman yoki Curl API larni tekshirib olish uchun.
+
+## 2. Database ni sozlash:
+Loyiha hech qanday tashqi database talab qilmaydi. U kodga **SQLite** o'rnatilgan holda kelib, `python app.py` qilishingiz bilan o'zi root direktoriyada `tictactoe.db` nomli baza yaratib, migratsiyalarni avto-bajaradi.
+
+*(Agar kelajakda Postgres ishlatmoqchi bo'lsangiz sozlamada `DATABASE_URL` enviroment variable kiritib yuborishingiz yetarli (`postgresql://postgres:1234@localhost/tictactoe`))*
+
+## 3. Integratsiya paketlari to'plamini o'rnatish
+1. Pipni yangilab modulning root katalogida turing (`src` ichida):
+`pip install -r requirements.txt`
+2. Yoki avtomatik tarzda:
+```bash
+pip install Flask Flask-SQLAlchemy psycopg2-binary bcrypt marshmallow
+```
+
+## 4. Serverni yoqish
+```bash
+python app.py
+```
+*Server ishga tushganda CLI konsolda: "Backend muvaffaqiyatli ishga tushdi..." e'lon qilinadi va barcha SQLAlchemy modellari asosida UUID bazalar migrate-create_all qilinadi.*
+
+## 5. Test (Postman yoki cURL):
+Server ishga tushgach, avvalo bitta user ro'yhatdan o'tkazing:
+```bash
+curl -X POST http://127.0.0.1:5000/auth/signup \
+-H "Content-Type: application/json" \
+-d '{"login": "player1", "password": "password123"}'
+```
+Token yasash:
+Buning uchun `player1:password123` yozuvini base64 formatda kodlang bu sizga taxminan `cGxheWVyMTpwYXNzd29yZDEyMw==` berishi kerak.
+
+Skeynari yurgizisangiz va test etsangiz hammasi soz ishlayotganini ko'rishingiz mumkin.
